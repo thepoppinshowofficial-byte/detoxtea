@@ -3,7 +3,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const allow = document.getElementById("cookieAllow");
   const close = document.getElementById("cookieClose");
 
-  // The dialogue is shown on every page load and refresh.
+  if (!overlay || !allow || !close) return;
+
+  // Show on each page load. The overlay blurs and blocks the page behind it.
   overlay.style.display = "flex";
 
   allow.addEventListener("click", function () {
@@ -15,5 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   close.addEventListener("click", function () {
     overlay.style.display = "none";
+    document.dispatchEvent(new CustomEvent("cookieConsentChanged", {
+      detail: { choice: "rejected" }
+    }));
   });
 });

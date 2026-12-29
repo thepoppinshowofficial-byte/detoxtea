@@ -14,7 +14,7 @@ Before publishing:
 3. Verify product formulation, seller statements and checkout terms.
 4. This is an independent editorial story, not a real customer's personal testimonial.
 5. No customer reviews, star ratings, medical claims or guaranteed outcomes are invented.
-6. Cookie Allow/Close buttons dismiss the popup only; integrate proper consent management before enabling optional analytics/advertising tags.
+6. The popup uses a blurred, darkened page overlay. Allow emits cookieConsentChanged with choice=accepted; Close emits choice=rejected. Neither button opens the affiliate offer. Integrate a compliant consent manager and block optional analytics/advertising tags until valid consent where required. The single product CTA at the end of the story is the affiliate-link destination.
 7. Starter legal pages are not legal advice; tailor them to actual practices.
 
 No advertising approval or conversion outcome is guaranteed.
